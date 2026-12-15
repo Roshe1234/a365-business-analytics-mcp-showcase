@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Agent 365 Business Analytics MCP server — Interactive overview</title>
+<style>
+:root{
+ --bg:#f7f8fa;--bg2:#ffffff;--panel:#ffffff;--panel2:#f2f4f7;--hover:#eceff4;--ink:#161a20;--ink2:#3f4753;--muted:#616a77;
+ --line:#e2e6ec;--line2:#d2d8e0;--brand:#0f6cbd;--brand2:#5b5fc7;--brandsoft:#eaf2fb;--brand-ink:#fff;--teal:#0e7a6d;--tealsoft:#e4f4f1;
+ --ok:#0e7a0d;--oksoft:#e7f4e4;--warn:#8a5300;--warnsoft:#fdf3e1;--bad:#b3261e;--badsoft:#fdecea;
+ --shadow-sm:0 1px 2px rgba(17,24,39,.05);--shadow:0 2px 6px rgba(17,24,39,.05),0 10px 30px rgba(17,24,39,.07);--shadow-lg:0 20px 60px rgba(17,24,39,.18);
+ --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+ --fontd:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+ --mono:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+ --c1:#0f6cbd;--c2:#5b5fc7;--c3:#0e7a6d;--c4:#c2410c;--c5:#8a5300;--c6:#616a77;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0f1216;--bg2:#13171c;--panel:#181d23;--panel2:#1f252d;--hover:#252c35;--ink:#edf0f4;--ink2:#c4cbd4;--muted:#98a2ae;
+ --line:#28303a;--line2:#343d48;--brand:#479ef5;--brand2:#9a9df0;--brandsoft:#14283d;--brand-ink:#08121c;--teal:#3cc5b2;--tealsoft:#123330;
+ --ok:#6ccb5f;--oksoft:#17301a;--warn:#f0b04a;--warnsoft:#33260f;--bad:#ff8a80;--badsoft:#3a1816;
+ --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 2px 8px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.3);--shadow-lg:0 24px 64px rgba(0,0,0,.55);
+ --c1:#479ef5;--c2:#9a9df0;--c3:#3cc5b2;--c4:#f59e6b;--c5:#f0b04a;--c6:#98a2ae;}}
+:root[data-theme="dark"]{
+ --bg:#0f1216;--bg2:#13171c;--panel:#181d23;--panel2:#1f252d;--hover:#252c35;--ink:#edf0f4;--ink2:#c4cbd4;--muted:#98a2ae;
+ --line:#28303a;--line2:#343d48;--brand:#479ef5;--brand2:#9a9df0;--brandsoft:#14283d;--brand-ink:#08121c;--teal:#3cc5b2;--tealsoft:#123330;
+ --ok:#6ccb5f;--oksoft:#17301a;--warn:#f0b04a;--warnsoft:#33260f;--bad:#ff8a80;--badsoft:#3a1816;
+ --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow:0 2px 8px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.3);--shadow-lg:0 24px 64px rgba(0,0,0,.55);
+ --c1:#479ef5;--c2:#9a9df0;--c3:#3cc5b2;--c4:#f59e6b;--c5:#f0b04a;--c6:#98a2ae;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-underline-offset:2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;z-index:200;background:var(--brand);color:var(--brand-ink);padding:8px 12px;border-radius:8px}
+.skip:focus{inset-inline-start:8px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--fontd);letter-spacing:-.3px;margin:0}
+h1{font-size:46px;line-height:1.08;font-weight:650;letter-spacing:-1px}
+h2{font-size:32px;line-height:1.15;font-weight:650;letter-spacing:-.6px}
+h3{font-size:17px;line-height:1.35;font-weight:600}
+p{margin:0 0 12px}
+.lead{font-size:18px;line-height:1.6;color:var(--ink2);max-width:760px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+.kicker .num{width:22px;height:22px;border-radius:6px;background:var(--brandsoft);display:grid;place-items:center;font-size:11px}
+/* nav */
+.topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:14.5px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:10.5px;font-weight:700}
+.links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{text-decoration:none;color:var(--ink2);font-size:13.5px;padding:7px 11px;border-radius:8px;white-space:nowrap}
+.links a:hover{background:var(--hover);color:var(--ink)}
+.links a.on{color:var(--brand);background:var(--brandsoft);font-weight:600}
+.progressline{position:absolute;bottom:-1px;inset-inline-start:0;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);font-weight:600;font-size:14px;white-space:nowrap;transition:background .15s,transform .15s,box-shadow .15s;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 30%,transparent)}
+.btn.primary:hover{transform:translateY(-1px);background:var(--brand)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.ghost:hover{background:var(--hover)}
+.iconbtn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);display:grid;place-items:center}
+.iconbtn:hover{background:var(--hover)}
+/* sections */
+section.chapter{padding:96px 0;border-bottom:1px solid var(--line)}
+section.chapter.alt{background:var(--bg2)}
+.head{margin-bottom:40px;max-width:820px}
+.head h2{margin-bottom:12px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-sm)}
+.card.hoverable{transition:transform .18s,box-shadow .18s,border-color .18s}
+.card.hoverable:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line2)}
+.ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--brandsoft);color:var(--brand);font-size:19px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--panel2);color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
+.chip.brand{background:var(--brandsoft);color:var(--brand);border-color:transparent}
+.chip.ok{background:var(--oksoft);color:var(--ok);border-color:transparent}
+.chip.warn{background:var(--warnsoft);color:var(--warn);border-color:transparent}
+.chip.bad{background:var(--badsoft);color:var(--bad);border-color:transparent}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--warnsoft);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 25%,transparent);font-size:13.5px}
+.note b{color:var(--warn)}
+.note.info{background:var(--brandsoft);border-color:color-mix(in srgb,var(--brand) 22%,transparent)}
+.note.info b{color:var(--brand)}
+/* hero */
+.hero{padding:88px 0 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
+ radial-gradient(800px 420px at 85% 10%,color-mix(in srgb,var(--brand2) 18%,transparent),transparent 65%),
+ radial-gradient(700px 380px at 5% 90%,color-mix(in srgb,var(--brand) 14%,transparent),transparent 65%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:20px 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .fine{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.mock{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
+.mock .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;background:var(--panel2)}
+.mock .dots{display:flex;gap:5px}.mock .dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.mock .body{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+.bub{max-width:88%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5}
+.bub.u{align-self:flex-end;background:var(--brand);color:var(--brand-ink);border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px;width:88%}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.stat{padding:22px 24px;border-inline-end:1px solid var(--line)}
+.stat:last-child{border-inline-end:0}
+.stat .v{font-family:var(--fontd);font-size:34px;font-weight:650;letter-spacing:-1px;line-height:1}
+.stat .l{font-size:13.5px;color:var(--muted);margin-top:8px}
+/* before/after */
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);gap:4px}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-sm)}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:24px}
+.flow .st{flex:1 1 170px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;animation:pop .35s ease both}
+.flow .st .n{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.flow .st h3{font-size:15.5px;margin:6px 0 4px}
+.flow .st p{font-size:13.5px;color:var(--ink2);margin:0}
+.flow.after .st{border-color:color-mix(in srgb,var(--brand) 35%,var(--line));background:linear-gradient(180deg,var(--brandsoft),var(--panel))}
+.flow.before .st{border-style:dashed}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.outcome{margin-top:22px;display:flex;gap:12px;align-items:center;font-size:15px;color:var(--ink2)}
+/* demo */
+.demo{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+.qpanel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:80px}
+.qpanel h3{font-size:14px;margin:4px 4px 10px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.topics button{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.topics button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.qlist{display:flex;flex-direction:column;gap:6px}
+.qlist button{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;line-height:1.4;display:flex;gap:10px;align-items:flex-start;transition:background .12s,border-color .12s}
+.qlist button:hover{background:var(--hover)}
+.qlist button[aria-current="true"]{border-color:var(--brand);background:var(--brandsoft)}
+.qlist button:focus-visible{outline:2px solid var(--brand)}
+.qlist .qi{flex:none;width:22px;height:22px;border-radius:6px;background:var(--panel2);display:grid;place-items:center;font-size:12px}
+.client{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:var(--panel)}
+.client .chrome{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.client .chrome .title{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.client .chrome .sp{flex:1}
+.client .tag{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--warnsoft);color:var(--warn)}
+.client .convo{padding:20px;display:flex;flex-direction:column;gap:14px;min-height:520px;max-height:720px;overflow:auto}
+.client.vscode{--cpanel:#1e1e1e;--cpanel2:#252526;--cink:#d4d4d4;--cline:#333}
+.client.vscode .chrome{background:#2d2d2d;border-color:#333;color:#ccc}
+.client.vscode .convo{background:#1e1e1e;color:#d4d4d4}
+.client.vscode .bub.a{background:transparent;border:0;padding:0;color:#d4d4d4;width:100%}
+.client.vscode .bub.u{background:#264f78;color:#fff}
+.client.vscode .answer{background:#252526;border-color:#3a3a3a;color:#d4d4d4}
+.client.vscode .answer .meta{color:#9d9d9d}
+.client.vscode .trace{background:#252526;border-color:#3a3a3a}
+.client.vscode .trace li{color:#c8c8c8}
+.client.vscode .axis text{fill:#9d9d9d}
+.client.vscode .gridl{stroke:#3a3a3a}
+.client.vscode table th{background:#2d2d2d;color:#bbb}
+.client.vscode table td,.client.vscode table th{border-color:#3a3a3a}
+.who{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.who .av{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.client.vscode .who{color:#9d9d9d}.client.vscode .who .av{background:#3a3d41}
+.trace{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:10px 14px;font-size:13px}
+.trace summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+.trace summary::-webkit-details-marker{display:none}
+.trace summary::before{content:"▸";transition:transform .15s;display:inline-block}
+.trace[open] summary::before{transform:rotate(90deg)}
+.trace ol{margin:10px 0 2px;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.trace li{display:flex;gap:10px;align-items:flex-start;color:var(--ink2);animation:pop .3s ease both}
+.trace li code{font-family:var(--mono);font-size:12px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.client.vscode .trace li code{background:#0e3a5c;color:#9cdcfe}
+.trace .ck{flex:none;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:11px;margin-top:1px}
+.trace .ck.run{background:transparent;border:2px solid var(--brand);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.answer{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px;animation:pop .35s ease both}
+.answer .meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px}
+.answer .meta b{color:inherit;font-weight:600}
+.answer .headline{font-size:15.5px;font-weight:600;margin-bottom:8px}
+.answer .big{font-family:var(--fontd);font-size:48px;font-weight:650;letter-spacing:-1.5px;line-height:1;color:var(--brand)}
+.answer .sample{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;color:var(--warn);background:var(--warnsoft);padding:2px 7px;border-radius:5px;margin-inline-start:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.client.vscode .actions{border-color:#3a3a3a}
+.actions button{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.actions button:hover{background:var(--hover)}
+.client.vscode .actions button{background:#2d2d2d;border-color:#3a3a3a;color:#ddd}
+.follow{display:flex;flex-wrap:wrap;gap:8px}
+.follow button{border:1px dashed var(--line2);background:transparent;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink2)}
+.follow button:hover{border-style:solid;background:var(--hover)}
+.client.vscode .follow button{color:#ccc;border-color:#555}
+.composer{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.client.vscode .composer{background:#252526;border-color:#333}
+.composer .fake{flex:1;height:40px;border-radius:10px;border:1px solid var(--line2);display:flex;align-items:center;padding:0 12px;font-size:13.5px;color:var(--muted);background:var(--panel2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.client.vscode .composer .fake{background:#1e1e1e;border-color:#3c3c3c;color:#888}
+.democtl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.switch input{appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line2);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.switch input:checked{background:var(--brand)}
+.switch input:checked::after{transform:translateX(16px)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:var(--panel2);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+.num{font-variant-numeric:tabular-nums;text-align:end}
+/* charts */
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.axis text{fill:var(--muted);font-size:11px}
+.gridl{stroke:var(--line)}
+.hrow{display:grid;grid-template-columns:minmax(100px,170px) minmax(0,1fr) 78px;gap:12px;align-items:center;margin:8px 0;font-size:13px}
+.hrow .hb{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.client.vscode .hrow .hb{background:#333}
+.hrow .hb i{display:block;height:100%;border-radius:999px;animation:grow .6s ease both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hrow .hv{text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.hrow.hidden .hl,.hrow.hidden .hv{color:var(--muted);font-style:italic;font-weight:400}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px}
+/* ask grid */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.askcard{display:flex;flex-direction:column;gap:12px}
+.askcard .q{font-family:var(--fontd);font-size:17px;font-weight:600;line-height:1.4}
+.askcard .foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+/* how it works */
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.pnode{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:18px 12px;position:relative;border-radius:14px;transition:background .15s}
+.pnode:hover{background:var(--hover)}
+.pnode:focus-visible{outline:2px solid var(--brand)}
+.pnode .circ{width:64px;height:64px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;font-size:26px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .15s,border-color .15s,background .15s}
+.pnode[aria-pressed="true"] .circ{background:var(--brand);border-color:var(--brand);transform:scale(1.06);box-shadow:0 8px 24px color-mix(in srgb,var(--brand) 35%,transparent)}
+.pnode b{display:block;font-size:14.5px}
+.pnode span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.pnode:not(:last-child)::after{content:"";position:absolute;top:50px;inset-inline-end:-18%;width:36%;height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 6px,transparent 6px 11px);z-index:0}
+.pdetail{margin-top:18px}
+.toolgroups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.tg h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.tg .tool{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;margin-bottom:8px;transition:border-color .15s,background .15s}
+.tg .tool:hover{border-color:var(--brand)}
+.tg .tool[aria-expanded="true"]{border-color:var(--brand);background:var(--brandsoft)}
+.tg .tool code{font-family:var(--mono);font-size:12.5px;color:var(--brand);font-weight:600}
+.tg .tool p{margin:6px 0 0;font-size:13px;color:var(--ink2);display:none}
+.tg .tool[aria-expanded="true"] p{display:block}
+.cov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cov .card{padding:18px}
+.cov h3{font-size:15px;margin-bottom:8px}
+.cov ul{margin:0;padding-inline-start:18px;font-size:13px;color:var(--ink2)}
+.cov li{margin:3px 0}
+/* trust */
+.trust .card h3{margin-bottom:6px}
+.trust .card p{font-size:14px;color:var(--ink2);margin:0}
+.privacy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center;margin-top:28px}
+.slider{display:flex;flex-direction:column;gap:8px}
+.slider input{accent-color:var(--brand);width:100%}
+.slider .val{font-family:var(--fontd);font-size:40px;font-weight:650;letter-spacing:-1px}
+/* personas */
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ptabs button{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;color:var(--ink2)}
+.ptabs button[aria-selected="true"]{border-color:var(--brand);background:var(--brandsoft);color:var(--brand)}
+.persona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;animation:pop .3s ease both}
+.persona ul{margin:0;padding-inline-start:18px;color:var(--ink2)}
+.persona li{margin:6px 0}
+.route{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;background:var(--panel2);margin-top:14px}
+.route .ri{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--brand);color:#fff;font-size:18px;flex:none}
+.persona .qbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:14px;transition:background .12s}
+.persona .qbtn:hover{background:var(--hover)}
+.persona .qbtn:focus-visible{outline:2px solid var(--brand)}
+.persona .qbtn .go{margin-inline-start:auto;color:var(--brand);font-weight:600;font-size:13px;white-space:nowrap}
+/* value */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:600;color:var(--ink2);display:flex;justify-content:space-between}
+.field label output{color:var(--ink);font-variant-numeric:tabular-nums}
+.field input{accent-color:var(--brand)}
+.formula{font-family:var(--mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink2);margin-bottom:16px;line-height:1.7}
+.result{background:linear-gradient(160deg,var(--brandsoft),var(--panel));border:1px solid color-mix(in srgb,var(--brand) 25%,var(--line));border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.result .v{font-family:var(--fontd);font-size:42px;font-weight:650;letter-spacing:-1.2px;line-height:1}
+.result .l{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+/* setup */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stepc{position:relative}
+.stepc .sn{width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+.stepc .who2{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stepc ul{margin:10px 0 0;padding:0;list-style:none}
+.stepc li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line)}
+.stepc li:first-child{border-top:0}
+.stepc li input{margin-top:3px;width:16px;height:16px;accent-color:var(--ok);flex:none}
+.stepc li:has(input:checked) span{color:var(--muted);text-decoration:line-through}
+.ctabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.ctabs button{border:0;background:transparent;padding:10px 14px;font-weight:600;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ctabs button[aria-selected="true"]{color:var(--brand);border-color:var(--brand)}
+pre{font-family:var(--mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;margin:10px 0;line-height:1.6}
+ol.clean{margin:0;padding-inline-start:20px;color:var(--ink2)}
+ol.clean li{margin:6px 0}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel2);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+pre code{background:none;border:0;padding:0}
+.meter{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--teal));width:0;transition:width .3s}
+/* faq */
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none;display:flex;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-inline-start:auto;font-size:20px;color:var(--muted);transition:transform .15s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 18px 16px;margin:0;color:var(--ink2)}
+/* footer */
+footer{padding:56px 0 110px;background:var(--bg2)}
+footer h3{font-size:15px;margin-bottom:12px}
+footer ol{columns:2;column-gap:32px;font-size:13px;color:var(--ink2);padding-inline-start:20px;margin:0}
+footer li{margin:0 0 8px;break-inside:avoid}
+/* tour */
+.tour{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow-lg)}
+.tour button{border:0;background:transparent;width:36px;height:36px;border-radius:50%;font-size:16px;color:var(--ink2)}
+.tour button:hover{background:var(--hover)}
+.tour .lbl{font-size:13px;font-weight:600;padding:0 8px;white-space:nowrap;min-width:170px;text-align:center}
+.tour .dots{display:flex;gap:5px;padding:0 4px}
+.tour .dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:background .15s,width .15s}
+.tour .dots i.on{background:var(--brand);width:18px;border-radius:4px}
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(8,12,18,.5);z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+.scrim.open{display:flex}
+.modal{background:var(--panel);border-radius:18px;box-shadow:var(--shadow-lg);width:min(720px,100%);max-height:90vh;overflow:auto;animation:pop .25s ease both}
+.modal header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal header h3{flex:1}
+.modal .mb{padding:20px}
+.slide{min-height:340px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(135deg,var(--panel),var(--panel2));padding:28px;display:flex;flex-direction:column;gap:10px}
+.slide .st{font-family:var(--fontd);font-size:22px;font-weight:650}
+.mail{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mail .mh{padding:12px 16px;background:var(--panel2);font-size:13px;border-bottom:1px solid var(--line)}
+.mail .mbd{padding:16px;font-size:14px;color:var(--ink2);white-space:pre-line}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:95;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+/* responsive */
+@media (max-width:1060px){.hero .wrap{grid-template-columns:1fr}.demo{grid-template-columns:1fr}.qpanel{position:static}.toolgroups,.cov{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+ .wrap{padding:0 18px}h1{font-size:34px}h2{font-size:26px}.lead{font-size:16px}
+ section.chapter{padding:64px 0}.hero{padding:56px 0}
+ .g2,.g3,.g4,.steps3,.persona,.privacy,.calc,.toolgroups,.cov{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-inline-end:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .pipeline{grid-template-columns:1fr}.pnode:not(:last-child)::after{display:none}.pnode{display:flex;gap:14px;align-items:center;text-align:start}.pnode .circ{margin:0;flex:none;width:52px;height:52px}
+ .links{display:none}.tour .lbl{min-width:0;max-width:130px;overflow:hidden;text-overflow:ellipsis}.tour .dots{display:none}
+ footer ol{columns:1}.hrow{grid-template-columns:90px minmax(0,1fr) 64px}
+}
+@media print{.topnav,.tour,.scrim,.toast{display:none!important}section.chapter{page-break-after:always}}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the live demo</a>
+<nav class="topnav" aria-label="Chapters">
+ <div class="wrap" style="position:relative">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">A365</span><span>Business Analytics MCP</span></a>
+  <div class="links" id="links">
+   <a href="#why">Why</a><a href="#demo">Interactive demo</a><a href="#ask">What to ask</a><a href="#how">How it works</a><a href="#trust">Trust</a><a href="#who">Who it's for</a><a href="#value">AI value</a><a href="#start">Get started</a><a href="#faq">FAQ</a>
+  </div>
+  <button class="iconbtn" id="themeBtn" aria-label="Switch between light and dark mode">◐</button>
+  <a class="btn primary sm" href="#demo">Try the demo</a>
+  <div class="progressline" id="prog"></div>
+ </div>
+</nav>
+
+<main id="main">
+<!-- HERO -->
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <span class="chip brand">Microsoft Agent 365 · Frontier preview</span>
+   <span class="chip">Unofficial demo</span>
+   <h1 style="margin-top:18px">Ask your AI investment questions. <span>Get governed answers.</span></h1>
+   <p class="lead">The <b>Agent 365 Business Analytics MCP server</b> brings your organisation's AI adoption, usage, cost and value data into the AI tools your people already use. Ask in plain language. No dashboards to open, and no exports to wait for.</p>
+   <div class="cta"><a class="btn primary" href="#demo">See it in action</a><a class="btn" href="#start">How to get started</a></div>
+   <div class="fine"><span class="chip">Read-only</span><span class="chip">Runs as the signed-in user</span><span class="chip">Aggregate, privacy-protected</span><span class="chip">Same numbers as the dashboards</span></div>
+  </div>
+  <div class="mock" aria-hidden="true">
+   <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Copilot Cowork · A365 Analytics</span><span style="margin-inline-start:auto" class="chip warn">Sample</span></div>
+   <div class="body" id="heroMock"></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="stats">
+   <div class="stat"><div class="v">8</div><div class="l">read-only tools your AI assistant uses for you</div></div>
+   <div class="stat"><div class="v">4</div><div class="l">ways to ask: Cowork, GitHub Copilot Chat, Copilot CLI and Microsoft Scout</div></div>
+   <div class="stat"><div class="v">0</div><div class="l">additional licences needed for the MCP server</div></div>
+   <div class="stat"><div class="v">1</div><div class="l">URL to connect a supported AI tool</div></div>
+  </div>
+ </div>
+</header>
+
+<!-- WHY -->
+<section class="chapter" id="why" data-title="Why it matters">
+ <div class="wrap">
+  <div class="head"><div class="kicker"><span class="num">1</span>Why it matters</div><h2>From dashboard hunting to a single question</h2>
+  <p class="lead">AI spend now moves with usage, and AI budgets sit across the business. Leaders need clear answers on what AI costs, how it's used and what it delivers, without waiting on an analyst.</p></div>
+  <div class="seg" role="group" aria-label="Compare ways of working"><button aria-pressed="true" data-mode="before">Today</button><button aria-pressed="false" data-mode="after">With the Business Analytics MCP</button></div>
+  <div id="flow"></div>
+  <div class="outcome" id="outcome"></div>
+ </div>
+</section>
+
+<!-- DEMO -->
+<section class="chapter alt" id="demo" data-title="Interactive demo">
+ <div class="wrap">
+  <div class="head"><div class="kicker"><span class="num">2</span>Interactive demo</div><h2>See a question become an answer</h2>
+  <p class="lead">Pick a question, choose where you'd ask it, and watch what happens. Turn on "Show behind the scenes" to see the MCP tools your AI assistant calls for you.</p></div>
+  <div class="note" style="margin-bottom:18px"><span aria-hidden="true">⚠</span><span><b>Sample data.</b> This demo uses invented numbers for a fictional company, Contoso. It does not connect to a tenant or the MCP server. The scenarios illustrate behaviour described in Microsoft's public documentation.</span></div>
+  <div class="demo">
+   <aside class="qpanel" aria-label="Choose a question">
+    <h3>Choose a question</h3>
+    <div class="topics" id="topics"></div>
+    <div class="qlist" id="qlist"></div>
+   </aside>
+   <div>
+    <div class="democtl">
+     <div class="seg" role="tablist" aria-label="Where you ask" id="clientSeg">
+      <button role="tab" aria-selected="true" data-client="cowork">Copilot Cowork</button>
+      <button role="tab" aria-selected="false" data-client="vscode">GitHub Copilot Chat</button>
+     </div>
+     <label class="switch"><input type="checkbox" id="showTrace" checked> Show behind the scenes</label>
+    </div>
+    <div class="client cowork" id="client">
+     <div class="chrome"><span class="title" id="clientTitle"></span><span class="sp"></span><span class="tag">Sample data</span></div>
+     <div class="convo" id="convo" aria-live="polite"></div>
+     <div class="composer"><div class="fake" id="composer">Ask about AI adoption, cost, agents or value…</div><button class="btn primary sm" id="replay">Replay</button></div>
+    </div>
+    <p class="small muted" style="margin-top:10px" id="clientNote"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ASK -->
+<section class="chapter" id="ask" data-title="What you can ask">
+ <div class="wrap">
+  <div class="head"><div class="kicker"><span class="num">3</span>What you can ask</div><h2>Any question Business Analytics data can answer</h2>
+  <p class="lead">You're not limited to fixed reports. Ask open-ended questions, follow up naturally, compare groups, change the time period, or ask what a metric means. You don't need to know metric names or query syntax.</p></div>
+  <div class="filters" id="askFilters"></div>
+  <div class="grid g3" id="askGrid"></div>
+  <h3 style="margin:48px 0 16px">What's covered</h3>
+  <div class="cov" id="coverage"></div>
+ </div>
+</section>
+
+<!-- HOW -->
+<section class="chapter alt" id="how" data-title="How it works">
+ <div class="wrap">
+  <div class="head"><div class="kicker"><span class="num">4</span>How it works</div><h2>A remote, read-only MCP server, governed end to end</h2>
+  <p class="lead">Your AI tool picks the right tools for each question. You never call them directly. Select each stage to see what happens.</p></div>
+  <div class="pipeline" id="pipeline"></div>
+  <div class="card pdetail" id="pdetail" aria-live="polite"></div>
+  <h3 style="margin:48px 0 4px">The eight tools</h3>
+  <p class="muted small">Select a tool to see what it does.</p>
+  <div class="toolgroups" id="tools"></div>
+ </div>
+</section>
+
+<!-- TRUST -->
+<section class="chapter" id="trust" data-title="Trust & governance">
+ <div class="wrap">
+  <div class="head"><div class="kicker"><span class="num">5</span>Trust &amp; governance</div><h2>Built so people only see what they're allowed to see</h2>
+  <p class="lead">The plugin and the MCP server use the same answers, access, scope and privacy rules. Your existing Microsoft Entra controls still apply.</p></div>
+  <div class="grid g3 trust" id="trustCards"></div>
+  <div class="card privacy">
+   <div>
+    <h3>Try it: privacy by design</h3>
+    <p class="muted" style="margin-top:6px">Results are group-level only. Groups smaller than your organisation's minimum group size are hidden before data leaves the service. Move the slider to see the effect.</p>
+    <div class="slider"><label for="mgs" class="small" style="font-weight:600">Minimum group size</label><div class="val" id="mgsVal">10</div><input type="range" id="mgs" min="5" max="30" step="1" value="10"><span class="small muted">Sample teams · active Copilot users this month</span></div>
+   </div>
+   <div id="privChart"></div>
+  </div>
+ </div>
+</section>
+
+<!-- WHO -->
+<section class="chapter alt" id="who" data-title="Who it's for">
+ <div class="wrap">
+  <div class="head"><div class="kicker"><span class="num">6</span>Who it's for</div><h2>One source of truth, the right experience for each role</h2>
+  <p class="lead">Leaders and managers get answers as charts, decks and email drafts in Cowork. Analysts get the same data in the developer tools they already use.</p></div>
+  <div class="ptabs" role="tablist" id="ptabs"></div>
+  <div class="card" id="persona"></div>
+ </div>
+</section>
+
+<!-- VALUE -->
+<section class="chapter" id="value" data-title="Understanding AI value">
+ <div class="wrap">
+  <div class="head"><div class="kicker"><span class="num">7</span>Understanding AI value</div><h2>Talk about value with a clear, transparent method</h2>
+  <p class="lead">Business Analytics estimates the value of AI-assisted work with a published formula, and your admins can tune its assumptions. Ask the MCP server for assisted hours and AI value by use case, team or service.</p></div>
+  <div class="calc">
+   <div class="card">
+    <div class="formula">AI assisted hours = frequency × completion rate × AI contribution × time per use case<br>AI value = AI assisted hours × hourly rate</div>
+    <div class="field"><label for="f1">Use case frequency <output id="o1"></output></label><input type="range" id="f1" min="100" max="5000" step="100" value="1000"></div>
+    <div class="field"><label for="f2">Completion rate <output id="o2"></output></label><input type="range" id="f2" min="10" max="100" step="5" value="80"></div>
+    <div class="field"><label for="f3">AI contribution <output id="o3"></output></label><input type="range" id="f3" min="10" max="100" step="5" value="75"></div>
+    <div class="field"><label for="f4">Time per use case <output id="o4"></output></label><input type="range" id="f4" min="0.25" max="4" step="0.25" value="0.5"></div>
+    <div class="field" style="margin-bottom:0"><label for="f5">Hourly rate <output id="o5"></output></label><input type="range" id="f5" min="20" max="150" step="5" value="60"></div>
+   </div>
+   <div class="result">
+    <div><div class="l">Estimated AI assisted hours</div><div class="v" id="rh"></div></div>
+    <div><div class="l">Estimated AI value</div><div class="v" id="rv"></div></div>
+    <p class="small" style="margin:0;color:var(--ink2)">The defaults reproduce Microsoft's published worked example: 1,000 × 80% × 75% × 0.5 hours = 300 hours, and × $60 = $18,000.</p>
+    <div class="note"><span aria-hidden="true">ℹ</span><span>Assisted hours estimate equivalent human work, not time actually saved. AI value isn't realised savings or guaranteed ROI. The documented method applies to Cowork today, with agents following. Admins choose whether value metrics are shown, and they're off by default.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- START -->
+<section class="chapter alt" id="start" data-title="Get started">
+ <div class="wrap">
+  <div class="head"><div class="kicker"><span class="num">8</span>Get started</div><h2>Up and running in three steps</h2>
+  <p class="lead">There's no extra licence for the MCP server. An admin grants access once, and each person connects their AI tool with a single URL.</p></div>
+  <div class="card" style="margin-bottom:18px;padding:18px 22px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><b>Your readiness</b><span class="small muted" id="readyLbl"></span></div><div class="meter"><i id="readyBar"></i></div></div>
+  <div class="steps3" id="steps3"></div>
+  <div class="card" style="margin-top:18px">
+   <h3 style="margin-bottom:12px">Connect your AI tool</h3>
+   <div class="ctabs" role="tablist" id="ctabs"></div>
+   <div id="cbody"></div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="chapter faq" id="faq" data-title="FAQ">
+ <div class="wrap" style="max-width:900px">
+  <div class="head"><div class="kicker"><span class="num">9</span>Questions customers ask</div><h2>Frequently asked questions</h2></div>
+  <div id="faqList"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="note info" style="margin-bottom:28px"><span aria-hidden="true">ℹ</span><span><b>Preview.</b> Agent 365 Business Analytics, the A365 Analytics Cowork plugin and the MCP server are part of the Frontier preview programme. Frontier previews are subject to the preview terms of your customer agreement, and availability and capabilities may change. All numbers shown on this page are sample data for illustration. Information as of 15 December 2026.</span></div>
+  <h3>Sources</h3>
+  <ol id="srcList"></ol>
+ </div>
+</footer>
+
+<div class="tour" role="navigation" aria-label="Guided tour">
+ <button id="tPrev" aria-label="Previous chapter">‹</button>
+ <span class="lbl" id="tLbl">Start</span>
+ <span class="dots" id="tDots" aria-hidden="true"></span>
+ <button id="tNext" aria-label="Next chapter">›</button>
+</div>
+<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><header><h3 id="mTitle"></h3><span class="chip warn">Illustration</span><button class="iconbtn" id="mClose" aria-label="Close">✕</button></header><div class="mb" id="mBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const usd=n=>"$"+Math.round(n).toLocaleString("en-GB");
+const usdk=n=>"$"+(n/1000).toFixed(1)+"k";
+const RM=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}})();
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2200);}
+function copy(t){const ok=()=>toast("Copied to clipboard");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{fb(t);ok();});}else{fb(t);ok();}}
+function fb(t){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c)copy(c.getAttribute("data-copy"));});
+
+/* ===== Theme ===== */
+let theme="light";try{theme=localStorage.getItem("a365-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}
+function setTheme(t){theme=t;document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("a365-theme",t);}catch(e){}if(window.__cur)renderAnswerCharts();renderPriv();}
+document.documentElement.setAttribute("data-theme",theme);
+$("#themeBtn").addEventListener("click",()=>setTheme(theme==="dark"?"light":"dark"));
+
+/* ===== Charts ===== */
+function hbars(items,{fmt=v=>v,max=null}={}){const m=max||Math.max(...items.filter(i=>!i.hidden).map(i=>i.v),1);
+ return items.map((it,i)=>`<div class="hrow ${it.hidden?"hidden":""}"><div class="hl">${esc(it.l)}</div><div class="hb">${it.hidden?"":`<i style="width:${Math.max(2,100*it.v/m)}%;background:${it.c||"var(--c1)"};animation-delay:${i*60}ms"></i>`}</div><div class="hv">${it.hidden?"hidden":esc(fmt(it.v))}</div></div>`).join("");}
+function line(labels,series,{fmt=v=>v,h=230,ref=null,ymin=0}={}){const W=640,H=h,P={l:52,r:14,t:12,b:28};
+ const all=series.flatMap(s=>s.v.filter(x=>x!=null)).concat(ref?[ref.v]:[]);let lo=ymin==null?Math.min(...all):ymin,hi=Math.max(...all)*1.08;if(hi<=lo)hi=lo+1;
+ const x=i=>P.l+i*(W-P.l-P.r)/Math.max(1,labels.length-1),y=v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
+ let g="";for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`<line class="gridl" x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end">${esc(fmt(v))}</text>`;}
+ const step=Math.ceil(labels.length/8);labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${esc(l)}</text>`;});
+ if(ref)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(ref.v)}" y2="${y(ref.v)}" stroke="var(--bad)" stroke-dasharray="5 4"/><text x="${W-P.r}" y="${y(ref.v)-6}" text-anchor="end" style="fill:var(--bad);font-weight:600">${esc(ref.l)}</text>`;
+ let p="";series.forEach(s=>{let d="",on=false;s.v.forEach((v,i)=>{if(v==null){on=false;return;}d+=(on?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)+" ";on=true;});
+  p+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.5" ${s.dash?'stroke-dasharray="6 5"':""} stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(labels.length<=12)s.v.forEach((v,i)=>{if(v!=null)p+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${s.c}"><title>${esc(s.n+" · "+labels[i]+": "+fmt(v))}</title></circle>`;});});
+ return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map(s=>s.n).join(", "))}"><g class="axis">${g}</g>${p}</svg></div><div class="legend">${series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}${ref?`<span><i style="background:var(--bad)"></i>${esc(ref.n||"Budget")}</span>`:""}</div>`;}
+
+/* ===== Forecast sample (computed) ===== */
+const FC=(()=>{const days=31,today=14,daily=[];for(let d=1;d<=today;d++){const wd=new Date(2026,11,d).getDay();daily.push((wd===0||wd===6)?900:4060+d*12);}
+ const sum=daily.reduce((a,b)=>a+b,0),scale=48200/sum;for(let i=0;i<daily.length;i++)daily[i]*=scale;
+ const wk=[];for(let d=today;d>=1&&wk.length<7;d--){const wd=new Date(2026,11,d).getDay();if(wd!==0&&wd!==6)wk.push(daily[d-1]);}const avg=wk.reduce((a,b)=>a+b,0)/wk.length;
+ const act=[],fc=[];let c=0;for(let d=1;d<=days;d++){if(d<=today){c+=daily[d-1];act.push(c);fc.push(d===today?c:null);}else{const wd=new Date(2026,11,d).getDay();c+=(wd===0||wd===6)?avg*.22:avg;act.push(null);fc.push(c);}}
+ const budget=90000;let run=null,cc=act[today-1];for(let d=today+1;d<=days;d++){const wd=new Date(2026,11,d).getDay();cc+=(wd===0||wd===6)?avg*.22:avg;if(cc>=budget){run=d-today-1;break;}}
+ return{labels:Array.from({length:days},(_,i)=>String(i+1)),act,fc,end:fc[days-1],budget,run};})();
+
+/* ===== Questions (sample answers) ===== */
+const STD=(ds,attrs,query)=>[["whoami","Confirmed who you are and which views you can act as"],["get_team_composition","Set the scope: your organisation, data available to 14 Dec 2026, minimum group size 10"],["list_datasets","Selected the "+ds+" dataset"],["list_attributes","Found the metrics needed: "+attrs],["learn_vic_payload_structure","Learned the rules for a valid query"],["run_query","Ran a read-only, aggregate query: "+query],["learn_response_presentation_guidelines","Applied labelling, coverage and chart rules to the answer"]];
+const Q=[
+ {id:"q1",topic:"Cost",roles:["Leaders","Finance","Analysts"],q:"What's driving the most Copilot spend in my organization?",doc:true,
+  steps:STD("consumption","Total cost, Copilot Credits, service","cost by service, month to date"),
+  a:{kind:"bars",head:"Copilot Cowork drives 46% of AI spend this month",body:"Of $48,200 month-to-date spend, Copilot Cowork accounts for $22,200. Copilot Studio agents follow at $10,600 (billed to the agent resource rather than to people). GitHub Copilot overage is 12%.",
+   meta:["Contoso (sample)","1–14 Dec 2026","Usage-based services and agents"],data:[["Copilot Cowork",22200,"--c1"],["Copilot Studio agents",10600,"--c2"],["Other agents",6750,"--c3"],["GitHub Copilot overage",5800,"--c4"],["Work IQ API & other",2850,"--c6"]],fmt:"usdk"},follow:["q2","q10","q5"]},
+ {id:"q2",topic:"Cost",roles:["Finance","Leaders","Analysts"],q:"How did my organization's AI spend change each month for the last three months?",doc:true,
+  steps:STD("consumption","Total cost, service","monthly cost, Sep–Nov 2026"),
+  a:{kind:"line",head:"AI spend rose 68% from September to November",body:"Monthly spend grew from $31,400 to $52,600. Copilot Cowork led the growth, rising from $14,100 to $25,300.",meta:["Contoso (sample)","Sep–Nov 2026","All usage-based services"],
+   labels:["Sep 2026","Oct 2026","Nov 2026"],series:[["Total AI spend",[31400,39800,52600],"--c1"],["Copilot Cowork",[14100,19600,25300],"--c2"]],fmt:"usdk"},follow:["q1","q10"]},
+ {id:"q10",topic:"Cost",roles:["Finance","Leaders","IT admins","Analysts"],q:"If the current pace continues, where will this month's AI cost land against our budget?",
+  steps:STD("consumption","Base forecast, budget target, budget runway","cumulative cost and base forecast for December"),
+  a:{kind:"forecast",head:"",body:"",meta:["Contoso (sample)","December 2026","Budget target $90,000"]},follow:["q1","q2"]},
+ {id:"q3",topic:"Adoption",roles:["Leaders","Managers","IT admins","Analysts"],q:"What percentage of my licensed users used Copilot this month?",doc:true,
+  steps:STD("Copilot","Active Copilot users, licensed users, organisation","active vs licensed users by organisation"),
+  a:{kind:"big",big:"72%",head:"of licensed users actively used Copilot",body:"1,064 of 1,478 licensed users were active in the last 28 days. Engineering and Finance lead. Legal is hidden because it's smaller than the minimum group size.",meta:["Contoso (sample)","Last 28 days to 14 Dec 2026","Licensed Copilot users"],
+   data:[["Engineering",84,"--c1"],["Finance",78,"--c1"],["Sales",74,"--c1"],["HR",71,"--c1"],["Operations",66,"--c1"],["Customer Service",62,"--c1"],["Legal",0,"--c1",true]],fmt:"pct",max:100},follow:["q4","q11","q8"]},
+ {id:"q4",topic:"Adoption",roles:["Managers","Leaders","Analysts"],q:"Which teams are adopting Copilot the fastest?",doc:true,
+  steps:STD("Copilot","Active Copilot users, organisation","change in active rate vs last month by team"),
+  a:{kind:"bars",head:"Customer Service and Operations are adopting fastest",body:"Customer Service's active rate rose 9 points this month and Operations rose 7. These are good teams to learn from and share practices with others.",meta:["Contoso (sample)","Nov → Dec 2026","Licensed Copilot users"],
+   data:[["Customer Service",9,"--c3"],["Operations",7,"--c3"],["Sales",5,"--c3"],["Finance",3,"--c3"],["Engineering",2,"--c3"],["HR",1,"--c3"]],fmt:"pts"},follow:["q8","q3"]},
+ {id:"q5",topic:"Agents",roles:["AI CoE","IT admins","Leaders","Analysts"],q:"Which agents have the highest repeat usage in my organization?",doc:true,
+  steps:STD("agent","Active agent users, returning users, creator type","returning-user rate by agent"),
+  a:{kind:"table",head:"IT Service Desk keeps 71% of its users coming back",body:"Agents built by your organisation lead on repeat usage. These are candidates to promote more widely.",meta:["Contoso (sample)","November 2026","Agents with at least one active user"],
+   cols:["Agent","Created by","Active users","Returning users"],rows:[["IT Service Desk","Your org","612","71%"],["Researcher","Microsoft","538","58%"],["Contoso HR Helper","Your org","455","64%"],["Sales Account Briefer","Your org","301","55%"],["Proposal Drafter","User","188","49%"]]},follow:["q6","q1"]},
+ {id:"q6",topic:"Agents",roles:["AI CoE","IT admins","Analysts"],q:"Which agents are stalling after first use?",doc:true,
+  steps:STD("agent","Active agent users, returning users, agent source","agents with low returning-user rates"),
+  a:{kind:"table",head:"Three agents keep fewer than 1 in 5 of their users",body:"These agents attract first-time users but few return. Review their purpose, instructions and discoverability, or consider retiring them.",meta:["Contoso (sample)","November 2026","Agents with 50+ active users"],
+   cols:["Agent","Created by","Active users","Returning users"],rows:[["Meeting Prep Buddy","User","142","11%"],["Contract Clause Finder","User","97","9%"],["Expense Assistant","Third party","210","17%"]]},follow:["q5","q12"]},
+ {id:"q7",topic:"Impact",roles:["Leaders","Managers","Analysts"],q:"Where is Copilot use growing fastest compared with last quarter?",doc:true,
+  steps:STD("Copilot","Microsoft Copilot actions, active users, function","actions per active user, this quarter vs last"),
+  a:{kind:"bars",head:"Copilot use is growing fastest in Customer Service (+38%)",body:"Copilot actions per active user grew 38% quarter on quarter in Customer Service and 31% in Operations, which shows deepening use, not just new users.",meta:["Contoso (sample)","Q4 to date vs Q3 2026","Active Copilot users"],
+   data:[["Customer Service",38,"--c2"],["Operations",31,"--c2"],["Sales",22,"--c2"],["Finance",15,"--c2"],["Engineering",9,"--c2"],["HR",6,"--c2"]],fmt:"pctg"},follow:["q8","q4"]},
+ {id:"q8",topic:"Impact",roles:["Leaders","Managers","Analysts"],q:"Which groups show the strongest sustained use over time?",doc:true,
+  steps:STD("Copilot","Percent of returning users, organisation","returning-user rate by group, last 6 months"),
+  a:{kind:"line",head:"Engineering and Finance keep 85%+ of users month after month",body:"Returning-user rates in Engineering and Finance have stayed above 85% since September. Customer Service is climbing steadily.",meta:["Contoso (sample)","Jul–Dec 2026","Active Copilot users"],
+   labels:["Jul","Aug","Sep","Oct","Nov","Dec"],series:[["Engineering",[81,84,86,88,89,90],"--c1"],["Finance",[79,83,85,86,87,88],"--c3"],["Customer Service",[58,62,67,71,74,77],"--c4"]],fmt:"pct",ymin:50},follow:["q7","q3"]},
+ {id:"q12",topic:"Impact",roles:["Leaders","AI CoE","Analysts"],q:"Which use cases account for most Cowork assisted hours this quarter?",
+  steps:STD("use case","Assisted hours, completion rate, use case","assisted hours by use case, quarter to date"),
+  a:{kind:"bars",head:"Customer case summaries lead Cowork assisted hours",body:"Summarising customer case history accounts for the most estimated assisted hours, followed by drafting proposals. Assisted hours estimate equivalent human work. They aren't time actually saved.",meta:["Contoso (sample)","Q4 2026 to date","Cowork sessions with an identified use case"],
+   data:[["Summarise case history",1210,"--c3"],["Draft proposal from brief",860,"--c3"],["Write SOP from notes",640,"--c3"],["Variance commentary",420,"--c3"],["Draft job description",210,"--c3"]],fmt:"hrs"},follow:["q6","q1"]},
+ {id:"q11",topic:"Definitions",roles:["Analysts","Managers","Leaders"],q:"How is \"Active Copilot users\" defined?",
+  steps:[["list_attributes","Located the metric in the Copilot dataset"],["describe_attribute","Retrieved its full definition, unit and lineage"]],
+  a:{kind:"text",head:"Active Copilot users",body:"The number of users who actively used Copilot at least once in any of these Microsoft 365 apps during the last 28 days: Microsoft Teams, Outlook, Word, Excel, PowerPoint, Edge, OneNote, Loop and the Microsoft 365 Copilot app. More apps will be added over time.",meta:["Metric definition","Agent 365 Business Analytics"],real:true},follow:["q3","q4"]}
+];
+const TOPICS=["All","Cost","Adoption","Agents","Impact","Definitions"];
+const QI=Object.fromEntries(Q.map(q=>[q.id,q]));
+const F={usdk:v=>"$"+(v/1000).toFixed(1)+"k",pct:v=>Math.round(v)+"%",pts:v=>"+"+v+" pts",pctg:v=>"+"+v+"%",hrs:v=>v.toLocaleString("en-GB")+" h"};
+
+/* ===== Answer rendering ===== */
+function answerHTML(q,forSlide){const a=q.a;let inner="",head=a.head,body=a.body;
+ if(a.kind==="forecast"){const over=FC.end-FC.budget;head=`December is on track to land at about ${usdk(FC.end)}, ${Math.round(100*over/FC.budget)}% over budget`;
+  body=`Spend to date is $48,200. At the current weekday pace (the base forecast), cost reaches the $90,000 target in about ${FC.run} days. Assumption: recent usage continues, based on a 7-weekday average.`;
+  inner=`<div data-chart="fc"></div>`;}
+ else if(a.kind==="bars")inner=`<div>${hbars(a.data.map(d=>({l:d[0],v:d[1],c:`var(${d[2]})`,hidden:d[3]})),{fmt:F[a.fmt],max:a.max})}</div>`;
+ else if(a.kind==="big")inner=`<div style="display:flex;align-items:baseline;gap:12px;margin:4px 0 10px"><span class="big">${esc(a.big)}</span><span style="font-weight:600">${esc(a.head)}</span></div><div>${hbars(a.data.map(d=>({l:d[0],v:d[1],c:`var(${d[2]})`,hidden:d[3]})),{fmt:F[a.fmt],max:a.max})}</div>`;
+ else if(a.kind==="line")inner=`<div data-chart="${q.id}"></div>`;
+ else if(a.kind==="table")inner=`<div style="overflow:auto"><table><thead><tr>${a.cols.map((c,i)=>`<th class="${i>1?"num":""}">${esc(c)}</th>`).join("")}</tr></thead><tbody>${a.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>1?"num":""}">${i===0?"<b>"+esc(c)+"</b>":esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+ else if(a.kind==="text")inner="";
+ const showHead=a.kind!=="big";
+ return {head,body,html:`${showHead?`<div class="headline">${esc(head)}</div>`:""}${inner}<p style="margin:12px 0 0;font-size:14px">${esc(body)}</p>`};}
+function renderAnswerCharts(){$$("[data-chart]").forEach(el=>{const id=el.getAttribute("data-chart");
+ if(id==="fc"){el.innerHTML=line(FC.labels,[{n:"Actual cumulative cost",v:FC.act,c:css("--c1")},{n:"Base forecast",v:FC.fc,c:css("--c3"),dash:true}],{fmt:v=>"$"+Math.round(v/1000)+"k",ref:{v:FC.budget,l:"Budget $90k",n:"Budget target"}});return;}
+ const q=QI[id];if(!q)return;const a=q.a;el.innerHTML=line(a.labels,a.series.map(s=>({n:s[0],v:s[1],c:css(s[2])})),{fmt:F[a.fmt],ymin:a.ymin!=null?a.ymin:0});});}
+
+/* ===== Demo ===== */
+const CLIENTS={cowork:{t:"Copilot Cowork · A365 Analytics plugin",av:"C",name:"Cowork",note:"Recommended for leaders, managers and admins. Answers appear as charts and interactive widgets, and you can turn them into presentations, documents and email drafts.",acts:[["ppt","Create presentation"],["mail","Draft email"],["doc","Create document"]]},
+ vscode:{t:"Visual Studio Code · GitHub Copilot Chat (Agent) · business-analytics MCP",av:"⌘",name:"GitHub Copilot",note:"For analysts who work in GitHub Copilot Chat. Add the server once in .vscode/mcp.json and sign in with your work account.",acts:[["copy","Copy answer"]]}};
+let client="cowork",topic="All",curQ="q1",runTok=0;
+function renderTopics(){$("#topics").innerHTML=TOPICS.map(t=>`<button aria-pressed="${t===topic}" data-topic="${t}">${t}</button>`).join("");
+ $$("[data-topic]").forEach(b=>b.addEventListener("click",()=>{topic=b.dataset.topic;renderTopics();renderQList();}));}
+const TI={Cost:"$",Adoption:"↗",Agents:"◎",Impact:"★",Definitions:"?"};
+function renderQList(){const list=Q.filter(q=>topic==="All"||q.topic===topic);$("#qlist").innerHTML=list.map(q=>`<button aria-current="${q.id===curQ}" data-q="${q.id}"><span class="qi" aria-hidden="true">${TI[q.topic]}</span><span>${esc(q.q)}</span></button>`).join("");
+ $$("#qlist [data-q]").forEach(b=>b.addEventListener("click",()=>run(b.dataset.q)));}
+function setClient(c){client=c;$$("#clientSeg [data-client]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.client===c)));const el=$("#client");el.className="client "+c;$("#clientTitle").textContent=CLIENTS[c].t;$("#clientNote").textContent=CLIENTS[c].note;run(curQ,true);}
+async function run(id,instant){const q=QI[id];if(!q)return;curQ=id;window.__cur=id;renderQList();const tok=++runTok;const C=CLIENTS[client];const cv=$("#convo");
+ $("#composer").textContent=q.q;
+ cv.innerHTML=`<div class="bub u">${esc(q.q)}</div>`;
+ const showT=$("#showTrace").checked;const fast=instant||RM;
+ const box=document.createElement("div");box.innerHTML=`<div class="who"><span class="av">${C.av}</span>${esc(C.name)}</div>`;cv.appendChild(box);
+ const tr=document.createElement("details");tr.className="trace";tr.open=showT;tr.innerHTML=`<summary>${client==="vscode"?"Used the business-analytics MCP server":"Working with Business Analytics"} <span class="muted" style="font-weight:400" data-cnt></span></summary><ol></ol><div class="small muted" style="margin-top:8px">Illustrative sequence. Your AI tool chooses which tools to call.</div>`;box.appendChild(tr);
+ const ol=$("ol",tr);for(let i=0;i<q.steps.length;i++){if(tok!==runTok)return;const [t,txt]=q.steps[i];const li=document.createElement("li");li.innerHTML=`<span class="ck run"></span><span><code>${esc(t)}</code> ${esc(txt)}</span>`;ol.appendChild(li);$("[data-cnt]",tr).textContent=`· ${i+1} of ${q.steps.length} steps`;if(!fast)cv.scrollTop=cv.scrollHeight;await wait(fast?0:(showT?420:160));if(tok!==runTok)return;li.firstChild.className="ck";li.firstChild.textContent="✓";}
+ if(!fast)await wait(250);if(tok!==runTok)return;
+ const A=answerHTML(q);const ans=document.createElement("div");ans.className="answer";
+ ans.innerHTML=`<div class="meta">${q.a.meta.map((m,i)=>`<span>${i===0?"<b>Scope</b> ":i===1?"<b>Period</b> ":"<b>Population</b> "}${esc(m)}</span>`).join("")}${q.a.real?`<span class="chip ok" style="height:20px">Official definition</span>`:`<span class="sample">SAMPLE DATA</span>`}</div>${A.html}
+  <div class="actions">${C.acts.map(([k,l])=>`<button data-act="${k}">${l}</button>`).join("")}</div>`;
+ box.appendChild(ans);renderAnswerCharts();
+ const fu=document.createElement("div");fu.innerHTML=`<div class="small muted" style="margin:4px 0 8px">Follow up</div><div class="follow">${q.follow.map(f=>`<button data-fu="${f}">${esc(QI[f].q)}</button>`).join("")}</div>`;box.appendChild(fu);
+ $$("[data-fu]",fu).forEach(b=>b.addEventListener("click",()=>run(b.dataset.fu)));
+ $$("[data-act]",ans).forEach(b=>b.addEventListener("click",()=>act(b.dataset.act,q,A)));
+ if(!fast)cv.scrollTop=0;}
+function act(k,q,A){if(k==="copy"){copy(A.head+"\n"+A.body+"\n(Sample data)");return;}
+ const t={ppt:"Presentation created by Cowork",mail:"Email draft created by Cowork",doc:"Document created by Cowork"}[k];let b="";
+ if(k==="ppt")b=`<div class="slide"><div class="small muted">Contoso · AI investment review · sample</div><div class="st">${esc(A.head)}</div><div style="flex:1;min-height:0">${answerHTML(q).html.replace(/<p[^>]*>.*?<\/p>/s,"")}</div><div class="small muted">Source: Agent 365 Business Analytics · ${esc(q.a.meta.slice(1).join(" · "))}</div></div>`;
+ else if(k==="mail")b=`<div class="mail"><div class="mh"><b>To:</b> Leadership team<br><b>Subject:</b> ${esc(A.head)}</div><div class="mbd">Hi all,
+
+Quick update from Agent 365 Business Analytics:
+
+${esc(A.body)}
+
+Scope: ${esc(q.a.meta.join(" · "))}.
+
+Happy to go deeper on any of this. I'll bring the detail to our next review.</div></div>`;
+ else b=`<div class="card" style="box-shadow:none"><div class="small muted">Briefing note · sample</div><h3 style="font-size:20px;margin:8px 0 12px">${esc(A.head)}</h3><p>${esc(A.body)}</p><p class="small muted">Definitions, scope and period: ${esc(q.a.meta.join(" · "))}. Generated from Business Analytics answers. Review the metric, period and scope before you share.</p></div>`;
+ openModal(t,b+`<p class="small muted" style="margin-top:14px">This is an illustration of the kind of output Cowork can create from an answer. In Cowork, it's saved as an Office file or email draft for you to review.</p>`);if(k==="ppt")renderAnswerCharts();}
+function openModal(t,b){$("#mTitle").textContent=t;$("#mBody").innerHTML=b;$("#scrim").classList.add("open");openModal.last=document.activeElement;setTimeout(()=>$("#mClose").focus(),30);}
+function closeModal(){$("#scrim").classList.remove("open");if(openModal.last&&openModal.last.focus)openModal.last.focus();}
+$("#mClose").addEventListener("click",closeModal);$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim")closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#scrim").classList.contains("open"))closeModal();});
+$$("#clientSeg [data-client]").forEach(b=>b.addEventListener("click",()=>setClient(b.dataset.client)));
+$("#showTrace").addEventListener("change",()=>{$$("#convo .trace").forEach(d=>d.open=$("#showTrace").checked);});
+$("#replay").addEventListener("click",()=>run(curQ));
+function askInDemo(id){topic="All";renderTopics();document.getElementById("demo").scrollIntoView({behavior:RM?"auto":"smooth"});setTimeout(()=>run(id),RM?0:450);}
+</script>
+<script>
+"use strict";
+/* ===== Hero mock (loop) ===== */
+const HERO=["q1","q3","q5"];let heroI=0;
+async function heroLoop(){const el=$("#heroMock");const q=QI[HERO[heroI%HERO.length]];heroI++;
+ el.innerHTML=`<div class="bub u">${esc(q.q)}</div><div class="bub a"><span class="typing"><i></i><i></i><i></i></span> <span class="small muted">Querying Business Analytics…</span></div>`;
+ await wait(1400);const A=answerHTML(q);el.innerHTML=`<div class="bub u">${esc(q.q)}</div><div class="bub a" style="animation:pop .35s ease both"><div class="small muted" style="margin-bottom:6px">${esc(q.a.meta.slice(0,2).join(" · "))}</div>${A.html}</div>`;renderAnswerCharts();
+ if(!RM)setTimeout(heroLoop,6500);}
+
+/* ===== Why ===== */
+const WHY={before:{s:[["Hunt","Open several dashboards and admin reports to find the right view"],["Export","Download CSVs and reconcile metric definitions and periods"],["Wait","Queue a custom question with an analyst"],["Rebuild","Recreate the charts in slides for the leadership review"]],o:"<b>Result:</b> answers arrive late, and every follow-up question starts the cycle again."},
+ after:{s:[["Ask","Ask in plain language in Cowork, GitHub Copilot Chat, Copilot CLI or Microsoft Scout"],["Govern","The MCP server checks your role and scope, then runs a read-only, aggregate query"],["Answer","Get a labelled chart, table or summary using the same definitions as the dashboards"],["Act","Follow up instantly, then turn the answer into a deck or email draft"]],o:"<b>Result:</b> governed answers in the flow of work, within the access each person already has."}};
+function renderWhy(m){$$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));const W=WHY[m];
+ $("#flow").innerHTML=`<div class="flow ${m}">${W.s.map((s,i)=>`<div class="st" style="animation-delay:${i*70}ms"><div class="n">STEP ${i+1}</div><h3>${s[0]}</h3><p>${esc(s[1])}</p></div>`).join("")}</div>`;$("#outcome").innerHTML=`<span class="chip ${m==="after"?"ok":"warn"}">${m==="after"?"With the MCP server":"Today"}</span><span>${W.o}</span>`;}
+$$("[data-mode]").forEach(b=>b.addEventListener("click",()=>renderWhy(b.dataset.mode)));
+
+/* ===== Ask grid ===== */
+const ROLES=["All roles","Leaders","Managers","Finance","AI CoE","IT admins","Analysts"];let role="All roles";
+function renderAsk(){$("#askFilters").innerHTML=ROLES.map(r=>`<button aria-pressed="${r===role}" data-role="${r}">${r==="AI CoE"?"AI Centre of Excellence":r}</button>`).join("");
+ $$("[data-role]").forEach(b=>b.addEventListener("click",()=>{role=b.dataset.role;renderAsk();}));
+ const list=Q.filter(q=>role==="All roles"||q.roles.includes(role));
+ $("#askGrid").innerHTML=list.map(q=>`<div class="card hoverable askcard"><div class="pills"><span class="chip brand">${esc(q.topic)}</span>${q.doc?`<span class="chip">Example from Microsoft</span>`:""}</div><div class="q">“${esc(q.q)}”</div><div class="foot"><span class="small muted">${esc(q.roles.filter(r=>r!=="Analysts").slice(0,2).join(" · ")||"Analysts")}</span><button class="btn sm primary" style="margin-inline-start:auto" data-ask="${q.id}">Ask in the demo</button></div></div>`).join("");
+ $$("[data-ask]").forEach(b=>b.addEventListener("click",()=>askInDemo(b.dataset.ask)));}
+const COV=[["👥","Users & adoption",["All AI users","Active Copilot users","Percent of returning users","User segments (top 1–50%)"]],["💳","Cost, credits & budgets",["Total, user- and resource-billed cost","Copilot Credits by service","Budget target and runway","Users approaching or at limit"]],["📈","Forecasts",["Projected user-billed cost","Base forecast","Growth forecast","Cumulative cost"]],["🧭","Use cases & AI value",["6,000+ use-case taxonomy","Completion rate","AI assisted hours","AI value (estimate)"]],["🤝","Copilot Cowork",["Active users and sessions","Scheduled vs user-initiated","Output rate and artefact types","Primary model and skills"]],["🤖","Agent usage",["Active agents and users","Agent sessions and responses","Returning users","Usage-based agent cost"]],["🗂️","Agent inventory",["Total agents, % active","Creator type and source","Agents without owners","Most popular and most shared"]],["💻","GitHub Copilot",["Active users and adoption phases","Agent mode adoption","Code completion acceptance","Overage cost vs budget"]]];
+$("#coverage").innerHTML=COV.map(c=>`<div class="card"><div class="ico" aria-hidden="true">${c[0]}</div><h3>${c[1]}</h3><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")+`<p class="small muted" style="grid-column:1/-1;margin:4px 0 0">Metrics as defined in Agent 365 Business Analytics. What each person can query depends on their role, your organisation's settings and licensing. For example, cost insights need consumption insights turned on, and third-party agent data needs Agent 365 licensing.</p>`;
+
+/* ===== How it works ===== */
+const PIPE=[["💬","You","Ask in plain language","You ask a business question such as <i>“Which teams are adopting Copilot the fastest?”</i>. You don't need metric names, dataset names or query syntax.",["Name the time period, the population and the output you want for the best results","Follow up to compare groups, change the period or ask how a metric is defined"]],
+ ["🧩","Your AI tool","Cowork, GitHub Copilot Chat, Copilot CLI, Microsoft Scout","Your AI assistant decides which Business Analytics tools to call and in what order, then composes the answer.",["Copilot Cowork connects through the A365 Analytics plugin, which adds skills for choosing data and presenting decision-ready answers","GitHub Copilot Chat, Copilot CLI and Microsoft Scout connect directly to the MCP server","Other MCP clients aren't supported today"]],
+ ["🔐","Microsoft Entra ID","Sign in as you","You sign in with your work account. Every request runs as you, with no shared credentials or separate access path.",["Use Entra app consent and Conditional Access to control which clients connect","Monitor activity in Entra sign-in logs"]],
+ ["⚙️","Business Analytics MCP server","Remote · read-only · streamable HTTP","A Microsoft-hosted MCP server at <code>https://api.analysis.insights.svc.cloud.microsoft/mcp</code>. It exposes eight tools that identify your scope, find the right data, run aggregate queries and guide presentation.",["Never writes to or changes tenant data","Returns group-level results only"]],
+ ["📊","Business Analytics data","Scoped by your role and privacy rules","The same data, definitions and scope as the Agent 365 Business Analytics dashboards. It covers Microsoft 365 Copilot, Cowork, agents, GitHub Copilot, cost and estimated value.",["Business Analytics roles, minimum group size and excluded groups apply to every answer","Groups smaller than the minimum size are hidden before data leaves the service"]]];
+let pSel=3;
+function renderPipe(){$("#pipeline").innerHTML=PIPE.map((p,i)=>`<button class="pnode" aria-pressed="${i===pSel}" data-p="${i}"><div class="circ" aria-hidden="true">${p[0]}</div><div><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div></button>`).join("");
+ $$("[data-p]").forEach(b=>b.addEventListener("click",()=>{pSel=+b.dataset.p;renderPipe();}));
+ const p=PIPE[pSel];$("#pdetail").innerHTML=`<div style="display:flex;gap:16px;align-items:flex-start"><div class="ico" style="margin:0;flex:none" aria-hidden="true">${p[0]}</div><div><div class="small muted" style="font-weight:600">STAGE ${pSel+1} OF 5</div><h3 style="margin:2px 0 8px">${esc(p[1])}</h3><p style="color:var(--ink2)">${p[3]}</p><ul style="margin:0;padding-inline-start:18px;color:var(--ink2)">${p[4].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;}
+const TOOLS=[["Understand you","🙋",[["whoami","Identifies you and the perspectives you can act as, such as your own view or a delegated leader view."],["get_team_composition","Returns the team in scope, its subteams, the date range of the data and the minimum group size."]]],
+ ["Find the data","🔎",[["list_datasets","Lists the datasets available to you."],["list_attributes","Lists the metrics and attributes in a dataset."],["describe_attribute","Returns the full definition, unit and lineage of a metric."]]],
+ ["Run the analysis","⚙️",[["learn_vic_payload_structure","Returns the rules for building a valid query."],["run_query","Runs scoped, read-only, aggregate queries."]]],
+ ["Present the answer","📊",[["learn_response_presentation_guidelines","Returns the rules for labels, coverage and charts in the answer."]]]];
+$("#tools").innerHTML=TOOLS.map(g=>`<div class="tg"><h3><span aria-hidden="true">${g[1]}</span>${g[0]}</h3>${g[2].map(t=>`<button class="tool" aria-expanded="false"><code>${t[0]}</code><p>${esc(t[1])}</p></button>`).join("")}</div>`).join("");
+$$(".tg .tool").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-expanded",String(b.getAttribute("aria-expanded")!=="true"))));
+
+/* ===== Trust ===== */
+const TRUST=[["🪪","Runs as you","Every request uses the signed-in user's identity. People only see data they already have access to in Business Analytics."],["🔒","Read-only","The server never writes to or changes tenant data. It answers questions and doesn't change budgets, policies or licences."],["👥","Aggregate only","Results are group-level. Groups smaller than your minimum group size are suppressed before data leaves the service."],["🧭","Same controls as the product","Business Analytics roles, partitions and privacy settings, such as minimum group size and excluded groups, apply to every answer."],["🛡️","Your controls still apply","Use Microsoft Entra app consent and Conditional Access to control which clients connect, and Entra sign-in logs to monitor activity."],["📁","Answers stay in your tools","Answers are returned to your AI tool and follow its retention and compliance policies. Admins choose who gets access through the export policy."]];
+$("#trustCards").innerHTML=TRUST.map(t=>`<div class="card hoverable"><div class="ico" aria-hidden="true">${t[0]}</div><h3>${t[1]}</h3><p>${esc(t[2])}</p></div>`).join("");
+const TEAMS=[["Sales",46],["Operations",31],["Engineering",27],["Customer Service",22],["Finance",18],["Procurement",12],["HR",9],["Legal",6]];
+function renderPriv(){const m=+$("#mgs").value;$("#mgsVal").textContent=m;$("#privChart").innerHTML=hbars(TEAMS.map(t=>({l:t[0],v:t[1],c:"var(--c1)",hidden:t[1]<m})),{fmt:v=>v+" people"})+`<p class="small muted" style="margin:10px 0 0">${TEAMS.filter(t=>t[1]<m).length} of ${TEAMS.length} teams hidden at a minimum group size of ${m}. Sample data.</p>`;}
+$("#mgs").addEventListener("input",renderPriv);
+
+/* ===== Personas ===== */
+const PER=[["Business leaders","🏢","Cowork plugin","Understand AI spend, adoption and value across the organisation, and prepare board-ready material in minutes.",["Leaders in the top three layers get organisation-wide access by default","See which services, use cases and models drive cost","Turn answers into presentations and email drafts"],["q1","q7","q12"]],
+ ["Managers","🧑‍💼","Cowork plugin","See how your own team is adopting AI and where to coach, with privacy protections built in.",["Managers of teams that meet the minimum group size see insights for their own organisation","Spot bright spots and teams that need support","Follow up in plain language"],["q3","q4","q8"]],
+ ["Finance & FinOps","💳","Cowork plugin or MCP server","Explain variable, usage-based AI spend and stay ahead of budget.",["Break down cost by service, model and group","Track forecasts and budget runway","Needs consumption insights for your role and billing turned on"],["q1","q2","q10"]],
+ ["Analysts","📐","MCP server","Get governed Business Analytics data inside GitHub Copilot Chat, Copilot CLI or Microsoft Scout, then combine it with your own work.",["Discover datasets, metrics and definitions programmatically","Run scoped, aggregate queries without exports","Ask for definitions before you publish a number"],["q3","q11","q8"]],
+ ["AI Centre of Excellence","🤖","Cowork plugin or MCP server","Manage the agent portfolio: what's used, what's sticky and what's stalling.",["Repeat usage and stalling agents","Creator type, source and ownerless agents","Third-party agent data with Agent 365 licensing"],["q5","q6","q12"]],
+ ["IT & AI admins","🛠️","Cowork plugin","Grant access once, keep governance intact, and find adoption blockers.",["Control access with the Copilot and Agent Metrics Export policy","Deploy the plugin from Agents › Tools","See users approaching or at spending limits"],["q3","q10","q5"]]];
+let per=0;
+function renderPer(){$("#ptabs").innerHTML=PER.map((p,i)=>`<button role="tab" aria-selected="${i===per}" data-per="${i}"><span aria-hidden="true">${p[1]}</span>${esc(p[0])}</button>`).join("");
+ $$("[data-per]").forEach(b=>b.addEventListener("click",()=>{per=+b.dataset.per;renderPer();}));const p=PER[per];
+ $("#persona").innerHTML=`<div class="persona"><div><h3 style="font-size:22px;margin-bottom:8px">${esc(p[0])}</h3><p style="color:var(--ink2);font-size:16px">${esc(p[3])}</p><ul>${p[4].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="route"><div class="ri" aria-hidden="true">${p[2].startsWith("MCP")?"⚙️":"💬"}</div><div><div class="small muted" style="font-weight:600">BEST WAY IN</div><b>${esc(p[2])}</b></div></div></div>
+ <div><div class="small muted" style="font-weight:600;margin-bottom:10px">QUESTIONS TO TRY</div>${p[5].map(id=>`<button class="qbtn" data-ask="${id}"><span>“${esc(QI[id].q)}”</span><span class="go">Try it →</span></button>`).join("")}</div></div>`;
+ $$("#persona [data-ask]").forEach(b=>b.addEventListener("click",()=>askInDemo(b.dataset.ask)));}
+
+/* ===== Value calc ===== */
+function calc(){const f=+$("#f1").value,c=+$("#f2").value,a=+$("#f3").value,t=+$("#f4").value,r=+$("#f5").value;
+ $("#o1").textContent=f.toLocaleString("en-GB");$("#o2").textContent=c+"%";$("#o3").textContent=a+"%";$("#o4").textContent=t+" h";$("#o5").textContent="$"+r;
+ const h=f*c/100*a/100*t;$("#rh").textContent=h.toLocaleString("en-GB",{maximumFractionDigits:0})+" h";$("#rv").textContent=usd(h*r);}
+["#f1","#f2","#f3","#f4","#f5"].forEach(s=>$(s).addEventListener("input",calc));
+
+/* ===== Setup ===== */
+const STEPS=[["Check prerequisites","Admin",["Your tenant is in the Frontier preview programme","At least 50 Microsoft 365 Copilot licences are assigned","Usage-based billing is on, for cost and usage-based service insights","Optional: Agent 365 licensing to include third-party agents"]],
+ ["Grant access","Global or AI Administrator",["People who'll use it have a Business Analytics role","Microsoft 365 admin center › Settings › Viva › Viva feature access management › Copilot and Agent Metrics Export is on and includes them","For Cowork: Agents › Tools › A365 Analytics › Installed for the same users or groups","Allow up to 24 hours for changes to apply"]],
+ ["Connect and ask","Each user",["Cowork: Customize › Plugins › turn on A365 Analytics","Or add the MCP server to GitHub Copilot Chat, Copilot CLI or Microsoft Scout","Sign in with your work account when prompted","Ask: “What was Copilot adoption in my organization last month?”"]]];
+$("#steps3").innerHTML=STEPS.map((s,i)=>`<div class="card stepc"><div class="sn">${i+1}</div><div class="who2">${esc(s[1])}</div><h3>${esc(s[0])}</h3><ul>${s[2].map(x=>`<li><input type="checkbox" aria-label="${esc(x)}"><span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("");
+function ready(){const all=$$("#steps3 input"),d=all.filter(x=>x.checked).length;$("#readyBar").style.width=(100*d/all.length)+"%";$("#readyLbl").textContent=d===all.length?"All set: ask your first question":`${d} of ${all.length} complete`;}
+$$("#steps3 input").forEach(x=>x.addEventListener("change",ready));$$("#steps3 li").forEach(li=>li.addEventListener("click",e=>{if(e.target.tagName!=="INPUT"){const i=$("input",li);i.checked=!i.checked;ready();}}));
+const VS=`{
+  "servers": {
+    "business-analytics": {
+      "type": "http",
+      "url": "https://api.analysis.insights.svc.cloud.microsoft/mcp"
+    }
+  }
+}`;
+const CLI="Install the Business Analytics MCP server (https://api.analysis.insights.svc.cloud.microsoft/mcp) in HTTP mode.";
+const CT=[["Copilot Cowork",`<ol class="clean"><li>Open Cowork in the Microsoft 365 Copilot app or Microsoft Teams.</li><li>Select <b>Customize</b>, then the <b>Plugins</b> tab, and find <b>A365 Analytics</b>. If your admin deployed it, it's already listed. If not, search for it and add it.</li><li>Turn on the toggle next to A365 Analytics, and sign in with your work account if prompted.</li><li>Start a new Cowork chat and ask a question.</li></ol>`],
+ ["GitHub Copilot Chat",`<ol class="clean"><li>In your Visual Studio Code workspace, create <code>.vscode/mcp.json</code> and add the server.</li><li>When GitHub Copilot prompts you, start the server and confirm that you trust it.</li><li>Open GitHub Copilot Chat, ask a question, and sign in with your work account when prompted.</li><li>To use it in every workspace, add the same entry to your user settings.</li></ol><div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span class="small muted">Example configuration. Microsoft Learn has the exact block.</span><button class="btn sm" data-copy='${esc(VS)}'>Copy</button></div><pre><code>${esc(VS)}</code></pre>`],
+ ["Copilot CLI",`<ol class="clean"><li>Paste this prompt into Copilot CLI:</li></ol><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn sm" data-copy="${esc(CLI)}">Copy</button></div><pre style="white-space:pre-wrap"><code>${esc(CLI)}</code></pre><ol class="clean" start="2"><li>When the installation finishes, restart Copilot CLI.</li><li>Ask a question, then sign in with your work account when prompted.</li></ol>`],
+ ["Microsoft Scout",`<ol class="clean"><li>Open <b>Extensions</b>, select <b>MCP Servers</b>, then <b>Add Server</b>.</li><li>Name the server and enter <code>https://api.analysis.insights.svc.cloud.microsoft/mcp</code>, then select <b>Add</b>.</li><li>On the server card, select <b>Sign in</b> and use your work account.</li><li>Ask a Business Analytics question in a Scout chat.</li></ol>`]];
+let ct=0;function renderCT(){$("#ctabs").innerHTML=CT.map((c,i)=>`<button role="tab" aria-selected="${i===ct}" data-ct="${i}">${c[0]}</button>`).join("");$$("[data-ct]").forEach(b=>b.addEventListener("click",()=>{ct=+b.dataset.ct;renderCT();}));$("#cbody").innerHTML=CT[ct][1]+`<p class="small muted" style="margin:14px 0 0">Other MCP clients aren't supported for this server today.</p>`;}
+
+/* ===== FAQ ===== */
+const FAQ=[["Do I need a separate licence?","No. The MCP server doesn't need an additional licence. The Cowork plugin needs a Microsoft 365 Copilot licence with access to Cowork. Business Analytics itself needs at least 50 Copilot licences assigned in the tenant, and data on third-party agents needs Agent 365 licensing."],
+ ["Do the numbers match the dashboards?","Yes. The plugin and MCP server use the same definitions and scope as the Business Analytics dashboards. If a number looks different, compare the time period, population and filters in the answer with the dashboard."],
+ ["Can people see data for groups they don't manage?","No. Results stay within the scope of each person's role and your organisation's privacy settings, and every request runs as the signed-in user."],
+ ["Can it see individual employees?","No. Results are aggregate and group-level. Groups smaller than your minimum group size are hidden before data leaves the service."],
+ ["Can it change anything in our tenant?","No. The server is read-only and never writes to or changes tenant data. Budgets, spending limits and policies are still managed in the Microsoft 365 admin center."],
+ ["Which AI tools are supported?","Copilot Cowork, through the A365 Analytics plugin. GitHub Copilot Chat, Copilot CLI and Microsoft Scout, through the MCP server. Check Microsoft Learn for the current list of supported clients."],
+ ["Who controls access?","A Global Administrator or AI Administrator. People need a Business Analytics role and must be included in the Copilot and Agent Metrics Export policy, which is on by default. For Cowork, admins also deploy the plugin. Changes can take up to 24 hours."],
+ ["Where do answers go?","Answers are returned to your AI tool and follow its retention and compliance policies. Review the metric, time period and scope before you share a number."],
+ ["Is AI value the same as savings?","No. AI assisted hours estimate equivalent human work, and AI value multiplies those hours by an hourly rate. They help you compare where AI contributes. They aren't realised savings or guaranteed ROI, and admins can tune the assumptions."],
+ ["Is it generally available?","Not yet. Agent 365 Business Analytics, the Cowork plugin and the MCP server are part of the Frontier preview programme, which began rolling out on 17 November 2026. Availability and capabilities may change."]];
+$("#faqList").innerHTML=FAQ.map((f,i)=>`<details ${i===0?"open":""}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+
+/* ===== Sources ===== */
+const SRC=[["How to use the A365 Business Analytics Cowork plugin and MCP server (Frontier)","Microsoft Learn · updated 17 Nov 2026","https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/advanced/cowork-plugin"],
+ ["Introduction to Agent 365 Business Analytics (Frontier)","Microsoft Learn · updated 23 Nov 2026","https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/introduction"],
+ ["Agent 365 Business Analytics metrics (Frontier)","Microsoft Learn · updated 17 Nov 2026","https://learn.microsoft.com/en-us/a365-business-analytics/reference/metrics"],
+ ["Understand AI assisted hours and AI value (Frontier)","Microsoft Learn","https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/reference/ai-value"],
+ ["How to make configurations in Agent 365 Business Analytics (Frontier)","Microsoft Learn","https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/manage/configurations"],
+ ["Set up roles and access in Agent 365 Business Analytics (Frontier)","Microsoft Learn","https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/manage/access"],
+ ["How to use the Agent 365 Business Analytics Agents page (Frontier)","Microsoft Learn","https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/services/agents"],
+ ["Introducing Microsoft Agent 365 Business Analytics","Microsoft Tech Community · 17 Nov 2026","https://techcommunity.microsoft.com/blog/ai-finops-blog/introducing-microsoft-agent-365-business-analytics-turn-ai-investment-into-busin/4574149"]];
+$("#srcList").innerHTML=SRC.map(s=>`<li><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[0])}</a><br><span class="muted">${esc(s[1])}</span></li>`).join("");
+
+/* ===== Tour & scroll spy ===== */
+const CH=[["top","Overview"]].concat($$("section.chapter").map(s=>[s.id,s.getAttribute("data-title")]));
+$("#tDots").innerHTML=CH.map(()=>"<i></i>").join("");
+let curCh=0;
+function spy(){const y=window.scrollY+120;let c=0;CH.forEach(([id],i)=>{const el=document.getElementById(id);if(el&&el.offsetTop<=y)c=i;});
+ if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)c=CH.length-1;curCh=c;
+ $("#tLbl").textContent=`${c+1}/${CH.length} · ${CH[c][1]}`;$$("#tDots i").forEach((d,i)=>d.classList.toggle("on",i===c));
+ $$("#links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+CH[c][0]));
+ const h=document.body.scrollHeight-window.innerHeight;$("#prog").style.width=(h>0?100*window.scrollY/h:0)+"%";}
+window.addEventListener("scroll",spy,{passive:true});window.addEventListener("resize",spy);
+function goCh(i){i=Math.max(0,Math.min(CH.length-1,i));const el=document.getElementById(CH[i][0]);if(el)el.scrollIntoView({behavior:RM?"auto":"smooth"});}
+$("#tPrev").addEventListener("click",()=>goCh(curCh-1));$("#tNext").addEventListener("click",()=>goCh(curCh+1));
+document.addEventListener("keydown",e=>{if($("#scrim").classList.contains("open"))return;const t=e.target&&e.target.tagName;if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA")return;if(e.key==="PageDown"&&e.altKey){e.preventDefault();goCh(curCh+1);}if(e.key==="PageUp"&&e.altKey){e.preventDefault();goCh(curCh-1);}});
+
+/* ===== Init ===== */
+renderWhy("after");renderTopics();renderQList();renderAsk();renderPipe();renderPriv();renderPer();calc();ready();renderCT();
+$("#clientTitle").textContent=CLIENTS.cowork.t;$("#clientNote").textContent=CLIENTS.cowork.note;
+run("q1",true);heroLoop();spy();
+</script>
+</body>
+</html>
